@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#243b80">
+
+    <title>Placement Resources | PlaceReady</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="manifest" href="manifest.json">
+
+    <script src="js/app.js" defer></script>
+    <script src="js/placement-resources.js" defer></script>
+</head>
+
+<body>
+
+    <div class="app-shell">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <a class="brand" href="index.html">
+                <span class="brand-mark">P</span>
+                <span>
+                    PlaceReady
+                    <small>Placement companion</small>
+                </span>
+            </a>
+
+            <nav class="nav-links" aria-label="Main navigation">
+
+                <a class="nav-link" href="index.html">
+                    ▦ <span>Dashboard</span>
+                </a>
+
+                <a class="nav-link" href="profile.html">
+                    ◉ <span>My Profile</span>
+                </a>
+
+                <a class="nav-link" href="resume.html">
+                    ▤ <span>Resume Builder</span>
+                </a>
+
+                <a class="nav-link" href="interview.html">
+                    ◎ <span>Interview Practice</span>
+                </a>
+
+                <a class="nav-link" href="aptitude.html">
+                    ◷ <span>Aptitude Practice</span>
+                </a>
+
+                <a class="nav-link" href="tracker.html">
+                    ✓ <span>Preparation Tracker</span>
+                </a>
+
+                <a class="nav-link" href="company-preparation.html">
+                    ★ <span>Company Preparation</span>
+                </a>
+
+                <a class="nav-link active" href="placement-resources.html">
+                    ▤ <span>Placement Resources</span>
+                </a>
+
+                <a class="nav-link" href="daily-coding.html">
+                    &lt;/&gt; <span>Daily Coding</span>
+                </a>
+
+                <a class="nav-link" href="settings.html">
+                    ⚙ <span>Settings / About</span>
+                </a>
+
+            </nav>
+
+            <!-- SIDEBAR NOTE -->
+            <div class="sidebar-note">
+
+                <strong>Your next opportunity starts here.</strong>
+
+                <p>
+                    Prepare smart. Practice daily. Get placed.
+                </p>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-area">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
+                <button class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Toggle navigation">
+                    ☰
+                </button>
+
+                <div>
+
+                    <p class="eyebrow">
+                        LEARN. PRACTICE. IMPROVE.
+                    </p>
+
+                    <h1>Placement Resources</h1>
+
+                </div>
+
+                <div class="top-profile">
+
+                    <span class="avatar" id="avatarInitial">
+                        S
+                    </span>
+
+                    <span>
+                        <strong id="topStudentName">
+                            Student
+                        </strong>
+
+                        <small>
+                            Placement candidate
+                        </small>
+                    </span>
+
+                </div>
+
+            </header>
+
+
+            <!-- PAGE INTRODUCTION -->
+            <section class="page-intro">
+
+                <p class="eyebrow">
+                    YOUR LEARNING LIBRARY
+                </p>
+
+                <h2>
+                    Explore placement preparation resources
+                </h2>
+
+                <p>
+                    Find useful learning materials, interview questions,
+                    coding websites and technical references in one place.
+                </p>
+
+            </section>
+
+
+            <!-- RESOURCE LIBRARY -->
+            <section class="panel">
+
+                <div class="panel-heading">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            FIND WHAT YOU NEED
+                        </p>
+
+                        <h2>Resource Library</h2>
+
+                    </div>
+
+                    <span class="panel-symbol">
+                        ✦
+                    </span>
+
+                </div>
+
+
+                <!-- Search -->
+                <input
+                    type="search"
+                    id="resourceSearch"
+                    class="resource-search"
+                    placeholder="Search resources..."
+                    aria-label="Search placement resources"
+                >
+
+
+                <!-- Category Filters -->
+                <div class="resource-filters" id="resourceFilters">
+
+                    <button
+                        type="button"
+                        class="resource-filter active"
+                        data-filter="all">
+                        All Resources
+                    </button>
+
+                    <button
+                        type="button"
+                        class="resource-filter"
+                        data-filter="company">
+                        Company Preparation
+                    </button>
+
+                    <button
+                        type="button"
+                        class="resource-filter"
+                        data-filter="technical">
+                        Technical
+                    </button>
+
+                    <button
+                        type="button"
+                        class="resource-filter"
+                        data-filter="coding">
+                        Coding
+                    </button>
+
+                    <button
+                        type="button"
+                        class="resource-filter"
+                        data-filter="interview">
+                        Interview
+                    </button>
+
+                    <button
+                        type="button"
+                        class="resource-filter"
+                        data-filter="learning">
+                        Learning
+                    </button>
+
+                </div>
+
+
+                <!-- Resource Count -->
+                <div id="resourceCount" class="muted"></div>
+
+
+                <!-- Resource Grid -->
+                <div class="resource-grid" id="resourceGrid">
+
+                    <p class="muted">
+                        Loading placement resources...
+                    </p>
+
+                </div>
+
+
+                <!-- Empty Search Message -->
+                <p
+                    id="resourceEmptyMessage"
+                    class="muted"
+                    hidden>
+                    No resources found. Try another search.
+                </p>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="footer">
+
+                PlaceReady <span>•</span>
+                Your personal placement preparation space
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

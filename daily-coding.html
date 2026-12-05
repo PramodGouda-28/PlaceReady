@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#243b80">
+
+  <title>Daily Coding Practice | PlaceReady</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <link rel="manifest" href="manifest.json">
+
+  <script src="js/app.js" defer></script>
+  <script src="js/daily-coding.js" defer></script>
+</head>
+
+<body>
+
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+
+  <aside class="sidebar" id="sidebar">
+
+    <a class="brand" href="index.html">
+      <span class="brand-mark">P</span>
+      <span>
+        PlaceReady
+        <small>Placement companion</small>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+
+      <a class="nav-link" href="index.html">
+        ▦ <span>Dashboard</span>
+      </a>
+
+      <a class="nav-link" href="profile.html">
+        ◉ <span>My Profile</span>
+      </a>
+
+      <a class="nav-link" href="resume.html">
+        ▤ <span>Resume Builder</span>
+      </a>
+
+      <a class="nav-link" href="interview.html">
+        ◎ <span>Interview Practice</span>
+      </a>
+
+      <a class="nav-link" href="aptitude.html">
+        ◷ <span>Aptitude Practice</span>
+      </a>
+
+      <a class="nav-link" href="tracker.html">
+        ✓ <span>Preparation Tracker</span>
+      </a>
+
+      <a class="nav-link" href="company-preparation.html">
+        ★ <span>Company Preparation</span>
+      </a>
+
+      <a class="nav-link" href="placement-resources.html">
+        ▤ <span>Placement Resources</span>
+      </a>
+
+      <a class="nav-link active" href="daily-coding.html">
+        &lt;/&gt; <span>Daily Coding</span>
+      </a>
+
+      <a class="nav-link" href="settings.html">
+        ⚙ <span>Settings / About</span>
+      </a>
+
+    </nav>
+
+    <div class="sidebar-note">
+      <strong>Your next opportunity starts here.</strong>
+      <p>Prepare smart. Practice daily. Get placed.</p>
+    </div>
+
+  </aside>
+
+
+  <!-- MAIN CONTENT -->
+
+  <main class="main-area">
+
+    <!-- TOPBAR -->
+
+    <header class="topbar">
+
+      <button class="menu-toggle"
+              id="menuToggle"
+              aria-label="Toggle navigation">
+        ☰
+      </button>
+
+      <div>
+        <p class="eyebrow">BUILD YOUR CODING SKILLS</p>
+        <h1>Daily Coding Practice</h1>
+      </div>
+
+      <div class="top-profile">
+
+        <span class="avatar" id="avatarInitial">S</span>
+
+        <span>
+          <strong id="topStudentName">Student</strong>
+          <small>Placement candidate</small>
+        </span>
+
+      </div>
+
+    </header>
+
+
+    <!-- INTRODUCTION -->
+
+    <section class="page-intro">
+
+      <p class="eyebrow">PRACTICE. IMPROVE. ACHIEVE.</p>
+
+      <h2>Improve your programming skills every day</h2>
+
+      <p>
+        Solve coding problems, practice different programming
+        languages and track your daily learning progress.
+      </p>
+
+    </section>
+
+
+    <!-- PROGRESS OVERVIEW -->
+
+    <section class="panel">
+
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">YOUR PERFORMANCE</p>
+          <h2>Coding Progress</h2>
+        </div>
+      </div>
+
+      <div class="coding-stats-grid">
+
+        <div class="coding-stat">
+          <span class="muted">Total Questions</span>
+          <h2 id="totalQuestions">0</h2>
+        </div>
+
+        <div class="coding-stat">
+          <span class="muted">Completed</span>
+          <h2 id="completedQuestions">0</h2>
+        </div>
+
+        <div class="coding-stat">
+          <span class="muted">Remaining</span>
+          <h2 id="remainingQuestions">0</h2>
+        </div>
+
+        <div class="coding-stat">
+          <span class="muted">Completion</span>
+          <h2 id="completionPercentage">0%</h2>
+        </div>
+
+      </div>
+
+      <div class="coding-progress-track">
+        <div class="coding-progress-fill"
+             id="codingProgressFill">
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- QUESTION FILTERS -->
+
+    <section class="panel">
+
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">CHOOSE YOUR PRACTICE</p>
+          <h2>Find Coding Questions</h2>
+        </div>
+      </div>
+
+      <label for="codingLanguage">Programming Language</label>
+
+      <select id="codingLanguage">
+        <option value="Java">Java</option>
+        <option value="Python">Python</option>
+        <option value="C">C</option>
+      </select>
+
+      <label for="codingDifficulty">Difficulty Level</label>
+
+      <select id="codingDifficulty">
+        <option value="all">All Levels</option>
+        <option value="Easy">Easy</option>
+        <option value="Medium">Medium</option>
+        <option value="Hard">Hard</option>
+      </select>
+
+      <input
+        type="search"
+        id="codingSearch"
+        placeholder="Search coding questions..."
+        aria-label="Search coding questions">
+
+    </section>
+
+
+    <!-- CODING QUESTION LIST -->
+
+    <section class="panel">
+
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">DAILY CHALLENGES</p>
+          <h2>Available Questions</h2>
+        </div>
+      </div>
+
+      <p class="muted" id="codingQuestionCount">
+        Loading questions...
+      </p>
+
+      <div id="codingQuestionList"></div>
+
+      <p id="codingEmptyMessage" hidden>
+        No coding questions found. Try another search or filter.
+      </p>
+
+    </section>
+
+
+    <!-- SELECTED QUESTION -->
+
+    <section class="panel" id="codingQuestionPanel" hidden>
+
+      <div class="panel-heading">
+
+        <div>
+          <p class="eyebrow">YOUR SELECTED CHALLENGE</p>
+          <h2 id="selectedQuestionTitle">Question Title</h2>
+        </div>
+
+        <span id="selectedQuestionDifficulty"></span>
+
+      </div>
+
+      <p id="selectedQuestionDescription"></p>
+
+      <h3>Sample Input</h3>
+      <pre id="codingSampleInput"></pre>
+
+      <h3>Sample Output</h3>
+<pre id="codingSampleOutput"></pre>
+
+<!-- HINT SECTION -->
+<div class="coding-help-section">
+  <button
+    type="button"
+    class="button button-secondary"
+    id="showHintBtn">
+    Show Hint
+  </button>
+
+  <div id="codingHint" hidden>
+    <h3>Hint</h3>
+    <p id="codingHintText"></p>
+  </div>
+</div>
+
+<!-- SAMPLE SOLUTION SECTION -->
+<div class="coding-help-section">
+  <button
+    type="button"
+    class="button button-secondary"
+    id="showSolutionBtn">
+    Show Sample Solution
+  </button>
+
+  <div id="codingSolution" hidden>
+    <h3>Sample Solution</h3>
+    <pre id="codingSolutionCode"></pre>
+  </div>
+</div>
+
+<h3>Write Your Code</h3>
+
+      <textarea
+        id="codingAnswer"
+        rows="12"
+        placeholder="Write your solution here..."></textarea>
+
+      <div class="coding-actions">
+
+        <button type="button"
+                class="button button-secondary"
+                id="clearCodeBtn">
+          Clear Code
+        </button>
+
+        <button type="button"
+                class="button"
+                id="markCompletedBtn">
+          Mark as Completed
+        </button>
+
+      </div>
+
+      <p id="codingFeedback" aria-live="polite"></p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+      PlaceReady <span>•</span>
+      Your personal placement preparation space
+    </footer>
+
+  </main>
+
+</div>
+
+</body>
+</html>

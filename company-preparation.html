@@ -1,0 +1,444 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#243b80">
+
+    <title>Company Preparation | PlaceReady</title>
+
+    <!-- Existing CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- JavaScript -->
+    <script src="js/app.js" defer></script>
+    <script src="js/company-preparation.js" defer></script>
+</head>
+
+<body>
+
+    <div class="app-shell">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <a class="brand" href="index.html">
+                <span class="brand-mark">P</span>
+                <span>
+                    PlaceReady
+                    <small>Placement companion</small>
+                </span>
+            </a>
+
+            <nav class="nav-links" aria-label="Main navigation">
+
+                <a class="nav-link" href="index.html">
+                    ▦ <span>Dashboard</span>
+                </a>
+
+                <a class="nav-link" href="profile.html">
+                    ◉ <span>My Profile</span>
+                </a>
+
+                <a class="nav-link" href="resume.html">
+                    ▤ <span>Resume Builder</span>
+                </a>
+
+                <a class="nav-link" href="interview.html">
+                    ◎ <span>Interview Practice</span>
+                </a>
+
+                <a class="nav-link" href="aptitude.html">
+                    ◷ <span>Aptitude Practice</span>
+                </a>
+
+                <a class="nav-link" href="tracker.html">
+                    ✓ <span>Preparation Tracker</span>
+                </a>
+
+                <a class="nav-link active" href="company-preparation.html">
+                    ★ <span>Company Preparation</span>
+                </a>
+
+                <a class="nav-link" href="placement-resources.html">
+                    ▤ <span>Placement Resources</span>
+                </a>
+
+                <a class="nav-link" href="daily-coding.html">
+                    &lt;/&gt; <span>Daily Coding</span>
+                </a>
+
+                <a class="nav-link" href="settings.html">
+                    ⚙ <span>Settings / About</span>
+                </a>
+
+            </nav>
+
+            <!-- Sidebar Note -->
+            <div class="sidebar-note">
+
+                <strong>Your next opportunity starts here.</strong>
+
+                <p>
+                    Prepare smart. Practice daily. Get placed.
+                </p>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-area">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
+                <button class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Toggle navigation">
+                    ☰
+                </button>
+
+                <div>
+
+                    <p class="eyebrow">
+                        TARGET YOUR DREAM COMPANY
+                    </p>
+
+                    <h1>Company Preparation</h1>
+
+                </div>
+
+                <div class="top-profile">
+
+                    <span class="avatar" id="avatarInitial">
+                        S
+                    </span>
+
+                    <span>
+                        <strong id="topStudentName">
+                            Student
+                        </strong>
+
+                        <small>
+                            Placement candidate
+                        </small>
+                    </span>
+
+                </div>
+
+            </header>
+
+
+            <!-- INTRODUCTION -->
+            <section class="page-intro">
+
+                <p class="eyebrow">
+                    YOUR CAREER JOURNEY
+                </p>
+
+                <h2>
+                    Prepare for your dream company
+                </h2>
+
+                <p>
+                    Choose a company and follow a structured
+                    preparation roadmap covering aptitude,
+                    technical concepts, coding and interview
+                    preparation.
+                </p>
+
+            </section>
+
+
+            <!-- COMPANY SELECTION -->
+            <section class="panel" id="companySelection">
+
+                <div class="panel-heading">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            CHOOSE YOUR TARGET
+                        </p>
+
+                        <h2>
+                            Select a Company
+                        </h2>
+
+                    </div>
+
+                    <span class="panel-symbol">
+                        ✦
+                    </span>
+
+                </div>
+
+                <p class="muted">
+                    Select a company to explore its preparation roadmap.
+                </p>
+
+
+                <!-- Company Cards -->
+                <div class="toolkit-grid">
+
+                    <!-- TCS -->
+                    <button type="button"
+                        class="tool-card company-card"
+                        data-company="tcs">
+
+                        <span class="tool-icon blue">
+                            T
+                        </span>
+
+                        <strong>TCS</strong>
+
+                        <p>
+                            Practice aptitude, programming,
+                            technical concepts and interviews.
+                        </p>
+
+                        <span class="tool-arrow">→</span>
+
+                    </button>
+
+
+                    <!-- INFOSYS -->
+                    <button type="button"
+                        class="tool-card company-card"
+                        data-company="infosys">
+
+                        <span class="tool-icon purple">
+                            I
+                        </span>
+
+                        <strong>Infosys</strong>
+
+                        <p>
+                            Strengthen logical reasoning,
+                            coding and problem-solving skills.
+                        </p>
+
+                        <span class="tool-arrow">→</span>
+
+                    </button>
+
+
+                    <!-- WIPRO -->
+                    <button type="button"
+                        class="tool-card company-card"
+                        data-company="wipro">
+
+                        <span class="tool-icon green">
+                            W
+                        </span>
+
+                        <strong>Wipro</strong>
+
+                        <p>
+                            Prepare programming fundamentals,
+                            aptitude and interview concepts.
+                        </p>
+
+                        <span class="tool-arrow">→</span>
+
+                    </button>
+
+
+                    <!-- ACCENTURE -->
+                    <button type="button"
+                        class="tool-card company-card"
+                        data-company="accenture">
+
+                        <span class="tool-icon orange">
+                            A
+                        </span>
+
+                        <strong>Accenture</strong>
+
+                        <p>
+                            Improve cognitive ability,
+                            technical skills and communication.
+                        </p>
+
+                        <span class="tool-arrow">→</span>
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- PREPARATION OVERVIEW -->
+            <section class="panel">
+
+                <div class="panel-heading">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            YOUR LEARNING PATH
+                        </p>
+
+                        <h2>
+                            Preparation Roadmap
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                <p class="muted">
+                    Your preparation is organized into four
+                    learning areas. Select a company above
+                    to explore its topics.
+                </p>
+
+
+                <div class="toolkit-grid">
+
+                    <!-- Aptitude -->
+                    <article class="tool-card">
+
+                        <span class="tool-icon purple">
+                            01
+                        </span>
+
+                        <strong>
+                            Aptitude Preparation
+                        </strong>
+
+                        <p>
+                            Quantitative aptitude, reasoning
+                            and verbal ability.
+                        </p>
+
+                    </article>
+
+
+                    <!-- Technical -->
+                    <article class="tool-card">
+
+                        <span class="tool-icon blue">
+                            02
+                        </span>
+
+                        <strong>
+                            Technical Preparation
+                        </strong>
+
+                        <p>
+                            Java, Python, C, SQL, DBMS
+                            and OOP concepts.
+                        </p>
+
+                    </article>
+
+
+                    <!-- Coding -->
+                    <article class="tool-card">
+
+                        <span class="tool-icon orange">
+                            03
+                        </span>
+
+                        <strong>
+                            Coding Preparation
+                        </strong>
+
+                        <p>
+                            Arrays, strings, searching,
+                            sorting and programming.
+                        </p>
+
+                    </article>
+
+
+                    <!-- Interview -->
+                    <article class="tool-card">
+
+                        <span class="tool-icon green">
+                            04
+                        </span>
+
+                        <strong>
+                            Interview Preparation
+                        </strong>
+
+                        <p>
+                            Technical interviews, projects,
+                            HR and communication.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- SELECTED COMPANY ROADMAP -->
+            <section class="panel company-roadmap-panel"
+                id="companyRoadmapPanel"
+                hidden>
+
+                <div class="panel-heading">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            YOUR SELECTED COMPANY
+                        </p>
+
+                        <h2 id="selectedCompanyName">
+                            Company Roadmap
+                        </h2>
+
+                    </div>
+
+                    <button type="button"
+                        class="button button-secondary"
+                        id="changeCompanyBtn">
+
+                        Change Company
+
+                    </button>
+
+                </div>
+
+
+                <!-- Company Description -->
+                <p class="muted"
+                    id="selectedCompanyDescription">
+                </p>
+
+
+                <!-- Dynamically Generated Preparation Topics -->
+                <div id="companyRounds">
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="footer">
+
+                PlaceReady <span>•</span>
+                Your personal placement preparation space
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

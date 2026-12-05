@@ -52,10 +52,36 @@ function showMessage(id, message, isError = false) {
   const el = document.getElementById(id);
   if (el) { el.textContent = message; el.style.color = isError ? '#bd3636' : '#159b72'; }
 }
+
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .then(() => console.log("PlaceReady offline support enabled"))
-      .catch(error => console.error("Service worker error:", error));
+  window.addEventListener("load", async () => {
+    try {
+      const registration = await navigator.serviceWorker.register(
+        "./service-worker.js",
+        { updateViaCache: "none" }
+      );
+
+      await registration.update();
+
+      console.log("PlaceReady offline support enabled");
+
+      registration.addEventListener("updatefound", () => {
+        const newWorker = registration.installing;
+
+        if (newWorker) {
+          newWorker.addEventListener("statechange", () => {
+            if (
+              newWorker.state === "activated" &&
+              navigator.serviceWorker.controller
+            ) {
+              console.log("PlaceReady has been updated.");
+            }
+          });
+        }
+      });
+
+    } catch (error) {
+      console.error("Service worker error:", error);
+    }
   });
 }

@@ -1,4 +1,4 @@
-const CACHE_NAME = "placeready-v2";
+const CACHE_NAME = "placeready-v5";
 const FILES_TO_CACHE = [
   "./",
   "./index.html",
@@ -8,6 +8,10 @@ const FILES_TO_CACHE = [
   "./aptitude.html",
   "./tracker.html",
   "./settings.html",
+  "./company-preparation.html",
+  "./placement-resources.html",
+  "./daily-coding.html",
+  "./js/daily-coding.js",
   "./manifest.json",
   "./css/style.css",
   "./css/responsive.css",
@@ -16,7 +20,14 @@ const FILES_TO_CACHE = [
   "./js/resume.js",
   "./js/interview.js",
   "./js/aptitude.js",
-  "./js/tracker.js"
+  "./js/tracker.js",
+  "./js/company-preparation.js",
+  "./js/placement-resources.js",
+  "./assets/icons/placeready-192.png",
+  "./assets/icons/placeready-512.png",
+  "./assets/icons/placeready.svg",
+  "./screenshots/desktop.png",
+  "./screenshots/mobile.png"
 ];
 
 // Save the main files for offline use

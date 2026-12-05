@@ -1,2 +1,13 @@
+
 backend/.env
 backend/node_modules/
+
+# Local Firebase files
+.firebase/
+
+# Local editor settings
+.vscode/
+
+# Debug logs
+firebase-debug.log
+firebase-debug.*.log

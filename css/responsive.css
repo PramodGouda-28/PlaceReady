@@ -29,3 +29,24 @@
     text-align: center;
   }
 }
+
+
+/* Daily Coding - Responsive Editor */
+
+#codingQuestionPanel {
+  min-width: 0;
+}
+
+#codingQuestionPanel #codingAnswer {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+}
+
+#codingQuestionPanel .coding-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}

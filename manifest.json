@@ -27,14 +27,14 @@
 "screenshots": [
   {
     "src": "./screenshots/desktop.png",
-    "sizes": "1365x768",
+    "sizes": "1160x660",
     "type": "image/png",
     "form_factor": "wide",
     "label": "PlaceReady desktop dashboard"
   },
   {
     "src": "./screenshots/mobile.png",
-    "sizes": "390x844",
+    "sizes": "371x797",
     "type": "image/png",
     "label": "PlaceReady mobile dashboard"
   }

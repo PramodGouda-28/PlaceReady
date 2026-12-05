@@ -1,107 +1,124 @@
-🚀 PlaceReady – Student Placement Preparation Platform
-
-
-📌 About the Project
+# PlaceReady – Student Placement Preparation Platform
 
 PlaceReady is a student-focused placement preparation platform developed to make campus placement preparation easier, more organized, and accessible.
 
-It brings important placement preparation activities into one application, helping students improve their skills, practice aptitude and interviews, build resumes, and track their preparation progress.
+It is a responsive Progressive Web App (PWA) that provides students with tools to improve programming skills, practice aptitude and interviews, build resumes, explore company-specific preparation roadmaps, and track their preparation progress.
 
-The application is designed as a Progressive Web App (PWA), allowing users to install it on supported devices and access cached content even when offline.
+## Key Features
 
----
-
-✨ Key Features
-
-👤 1. Student Dashboard & Profile
-
+### 1. Student Dashboard & Profile
+- Student welcome section and dashboard.
 - Manage student profile information.
-- Access placement preparation modules from one dashboard.
-- Keep important preparation activities organized.
+- Quick access to placement preparation modules.
+- Organized navigation across the application.
 
-📄 2. Resume Builder
-
+### 2. Resume Builder
 - Create and manage resume details.
-- Preview resume content instantly.
+- Preview resume content.
 - Print or save the resume as a PDF.
 
-🎤 3. Interview Practice
-
-- Practice commonly asked interview questions.
-- Improve interview preparation.
+### 3. Interview Practice
+- Practice commonly asked HR and technical interview questions.
 - Prepare for technical and HR interview rounds.
 
-🧠 4. Aptitude Practice
+### 4. Aptitude Practice
+- Practice aptitude questions and tests.
+- Calculate scores and evaluate performance.
 
-- Attempt aptitude questions.
-- Calculate scores automatically.
-- Evaluate practice performance.
-
-📅 5. Placement Preparation Tracker
-
+### 5. Placement Preparation Tracker
 - Add personal preparation tasks.
 - Set task deadlines.
 - Mark tasks as completed.
-- Delete tasks when no longer required.
 - Track preparation progress.
 - Receive deadline reminders.
 
-🔐 6. Firebase Integration
+### 6. Company Preparation
+- Company-wise placement preparation roadmaps.
+- Preparation guidance for:
+  - TCS
+  - Infosys
+  - Wipro
+  - Accenture
 
+### 7. Placement Resources Library
+- Collection of placement preparation resources.
+- Search resources by keyword.
+- Filter resources by category.
+
+### 8. Daily Coding Practice
+- Java, Python and C programming questions.
+- Easy, Medium and Hard difficulty levels.
+- Search and language filtering.
+- Sample inputs and outputs.
+- Hints and sample solutions.
+- Coding progress tracking using LocalStorage.
+
+**Note:** Daily Coding Practice currently supports question selection, hints, sample solutions and completion tracking. It does not execute or automatically evaluate submitted code.
+
+### 9. Firebase Integration
 - Google Sign-In authentication.
 - Cloud Firestore integration for placement tasks.
-- Store tasks under the authenticated user's account.
-- Access cloud-saved tasks across devices using the same Google account.
+- User-specific task ownership.
+- Cloud-saved tasks accessible across devices using the same Google account.
 
-📱 7. Progressive Web App (PWA)
-
+### 10. Progressive Web App (PWA)
 - Installable application experience.
-- Custom application icon.
+- Custom application icons.
 - Service worker integration.
 - Offline support for cached application resources.
-- Mobile-friendly interface.
+- Responsive mobile-friendly interface.
 
----
+## Technologies Used
 
-🛠️ Technologies Used
+| Technology | Purpose |
+|---|---|
+| HTML5 | Application structure |
+| CSS3 | Styling and responsive design |
+| Vanilla JavaScript | Application functionality |
+| LocalStorage | Browser-based progress storage |
+| Firebase Authentication | Google Sign-In |
+| Cloud Firestore | Online task storage |
+| Service Worker | Offline functionality |
+| Web App Manifest | PWA installation |
+| Web Push API | Notification functionality |
+| Git & GitHub | Version control |
+| Firebase Hosting | Application deployment |
 
-Technology| Purpose
-HTML5| Application structure
-CSS3| Styling and responsive design
-JavaScript| Application functionality
-Firebase Authentication| Google Sign-In
-Cloud Firestore| Online task storage
-Service Worker| Offline functionality
-Web App Manifest| PWA installation
-Web Push API| Notification functionality
-Git & GitHub| Version control
-Firebase Hosting| Application deployment
+## Project Structure
 
----
-
-📂 Project Structure
-
+```text
 PlaceReady/
 │
 ├── index.html
+├── profile.html
 ├── resume.html
 ├── interview.html
 ├── aptitude.html
 ├── tracker.html
 ├── settings.html
+├── company-preparation.html
+├── placement-resources.html
+├── daily-coding.html
+├── 404.html
 │
 ├── css/
-│   └── style.css
+│   ├── style.css
+│   ├── responsive.css
+│   └── print.css
 │
 ├── js/
 │   ├── app.js
 │   ├── firebase.js
-│   └── tracker.js
+│   ├── resume.js
+│   ├── interview.js
+│   ├── aptitude.js
+│   ├── tracker.js
+│   ├── company-preparation.js
+│   ├── placement-resources.js
+│   └── daily-coding.js
 │
 ├── assets/
 │   └── icons/
-│       ├── placeready-192.png
-│       └── placeready-512.png
 │
 ├── screenshots/
 │   ├── desktop.png
@@ -111,97 +128,45 @@ PlaceReady/
 ├── service-worker.js
 ├── firebase.json
 └── README.md
+```
 
-«Note: This structure represents the main application files. Additional files and folders may exist in the repository.»
+## Running Locally
 
----
+1. Clone the repository:
 
-🚀 Live Demo
-
-Try the application here:
-
-<p align="center">
-  <a href="https://placeready-632ff.web.app/">
-    <strong>🌐 Open PlaceReady</strong>
-  </a>
-</p>---
-
-💻 Run Locally
-
-Follow these steps to run PlaceReady on your computer.
-
-1. Clone the repository
-
+```bash
 git clone https://github.com/PramodGouda-28/PlaceReady.git
+```
 
-2. Open the project folder
+2. Open the project folder:
 
+```bash
 cd PlaceReady
+```
 
-3. Open in Visual Studio Code
+3. Open the folder in Visual Studio Code:
 
+```bash
 code .
+```
 
-4. Run the application
+4. Install the Live Server extension if it is not already installed.
+5. Open `index.html`.
+6. Right-click and select **Open with Live Server**.
 
-- Install the Live Server extension in VS Code.
-- Open the project folder.
-- Right-click "index.html".
-- Select Open with Live Server.
+Firebase Authentication and Firestore features require the Firebase project configuration and authorized domains to be correctly configured.
 
-«Note: Firebase Authentication and Firestore features require the Firebase project configuration and authorized domains to be correctly configured.»
+## Offline Support
 
----
+PlaceReady uses a service worker to cache application resources for offline access.
 
-🔥 Firebase Configuration
+Cached resources include:
+- Main application pages.
+- CSS stylesheets.
+- JavaScript files.
+- Placement preparation modules.
+- Web app manifest.
+- Application icons and screenshots.
 
-PlaceReady uses Firebase for authentication and online task management.
+The application uses browser Cache Storage and LocalStorage to support offline access and retain selected user progress.
 
-The Firebase setup includes:
-
-- Firebase Authentication.
-- Google Sign-In provider.
-- Cloud Firestore database.
-- User-specific task ownership.
-- Firestore security rules.
-
-Security: Do not upload private credentials, backend ".env" files, or private VAPID keys to GitHub.
-
----
-
-🎯 Project Objectives
-
-- Provide students with a centralized placement preparation platform.
-- Simplify resume creation and interview preparation.
-- Improve aptitude practice and self-assessment.
-- Help students organize preparation tasks and deadlines.
-- Provide cloud-based task storage through Firebase.
-- Support offline access through PWA technology.
-
----
-
-🔮 Future Enhancements
-
-- AI-powered resume suggestions.
-- More aptitude questions and mock tests.
-- Advanced interview practice.
-- Placement analytics and progress reports.
-- Personalized learning recommendations.
-- Improved notification and reminder management.
-
----
-
-👨‍💻 Developer
-
-Pramod Gouda
-
-MCA Student | Web Development | Software Projects
-
-- GitHub: "@PramodGouda-28" (https://github.com/PramodGouda-28)
-- Project Repository: "PlaceReady" (https://github.com/PramodGouda-28/PlaceReady)
-
----
-
-⭐ Support
-
-If you find this project useful or interesting, consider giving the repository a ⭐ on GitHub.

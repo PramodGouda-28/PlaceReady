@@ -12,6 +12,15 @@
     <link rel="manifest" href="manifest.json">
 
     <script src="js/app.js" defer></script>
+    <style>
+    html.auth-pending body {
+        visibility: hidden;
+    }
+</style>
+
+<script>
+    document.documentElement.classList.add("auth-pending");
+</script>
 </head>
 
 <body>
@@ -139,15 +148,6 @@
                 </p>
 
                 <div class="notice">
-
-                    <strong>Coming next</strong>
-
-                    <p>
-                        Functional learning modules, persistent storage,
-                        PWA installation, and offline caching will be
-                        implemented in the next stages.
-                    </p>
-
                 </div>
 
                 <button class="button button-danger" id="resetData">
@@ -311,6 +311,7 @@
         });
 
     </script>
-
+<script type="module" src="js/route-guard.js"></script>
+<script type="module" src="js/auth-ui.js"></script>
 </body>
 </html>

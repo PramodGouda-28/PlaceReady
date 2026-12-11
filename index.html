@@ -8,6 +8,15 @@
   <link rel="manifest" href="manifest.json">
   <script src="js/app.js" defer></script>
   <link rel="icon" type="image/png" href="./assets/icons/placeready-192.png">
+  <style>
+    html.auth-pending body {
+        visibility: hidden;
+    }
+</style>
+
+<script>
+    document.documentElement.classList.add("auth-pending");
+</script>
 </head>
 <body>
 <div class="app-shell">
@@ -73,4 +82,8 @@
     <footer class="footer">PlaceReady <span>•</span> Your personal placement preparation space</footer>
   </main>
 </div>
-</body></html>
+
+<script type="module" src="js/route-guard.js"></script>
+<script type="module" src="js/auth-ui.js"></script>
+</body>
+</html>

@@ -8,6 +8,15 @@
   <link rel="stylesheet" href="css/responsive.css">
   <script src="js/app.js" defer></script>
   <script src="js/aptitude.js" defer></script>
+  <style>
+    html.auth-pending body {
+        visibility: hidden;
+    }
+</style>
+
+<script>
+    document.documentElement.classList.add("auth-pending");
+</script>
 </head>
 <body>
 <div class="app-shell">
@@ -74,5 +83,7 @@
     </footer>
   </main>
 </div>
+<script type="module" src="js/route-guard.js"></script>
+<script type="module" src="js/auth-ui.js"></script>
 </body>
 </html>

@@ -1,7 +1,10 @@
-const CACHE_NAME = "placeready-v5";
+
+const CACHE_NAME = "placeready-v6";
+
 const FILES_TO_CACHE = [
   "./",
   "./index.html",
+  "./login.html",
   "./profile.html",
   "./resume.html",
   "./interview.html",
@@ -11,11 +14,15 @@ const FILES_TO_CACHE = [
   "./company-preparation.html",
   "./placement-resources.html",
   "./daily-coding.html",
+
+  // Authentication files
+  "./js/auth.js",
+  "./js/firebase.js",
+  "./js/route-guard.js",
+  "./js/auth-ui.js",
+
+  // Existing JavaScript files
   "./js/daily-coding.js",
-  "./manifest.json",
-  "./css/style.css",
-  "./css/responsive.css",
-  "./css/print.css",
   "./js/app.js",
   "./js/resume.js",
   "./js/interview.js",
@@ -23,6 +30,12 @@ const FILES_TO_CACHE = [
   "./js/tracker.js",
   "./js/company-preparation.js",
   "./js/placement-resources.js",
+
+  // PWA files
+  "./manifest.json",
+  "./css/style.css",
+  "./css/responsive.css",
+  "./css/print.css",
   "./assets/icons/placeready-192.png",
   "./assets/icons/placeready-512.png",
   "./assets/icons/placeready.svg",
@@ -65,8 +78,7 @@ self.addEventListener("activate", event => {
   );
 
   self.clients.claim();
-}); 
-
+});
 
 /* Handle incoming push notifications */
 self.addEventListener("push", event => {

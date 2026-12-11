@@ -1,0 +1,411 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4f46e5">
+
+    <title>Login | PlaceReady</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f3f4f8;
+            color: #1f2937;
+        }
+
+        .auth-wrapper {
+            width: 100%;
+            max-width: 440px;
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .brand-icon {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            border-radius: 14px;
+            background: #4f46e5;
+            color: white;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .brand h1 {
+            font-size: 27px;
+            color: #252b45;
+            margin-bottom: 6px;
+        }
+
+        .brand p {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .auth-card {
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 8px 35px rgba(31, 41, 55, 0.08);
+            border: 1px solid #e8eaf0;
+        }
+
+        .auth-heading {
+            margin-bottom: 24px;
+        }
+
+        .auth-heading h2 {
+            font-size: 23px;
+            margin-bottom: 7px;
+            color: #252b45;
+        }
+
+        .auth-heading p {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .auth-tabs {
+            display: flex;
+            background: #f3f4f8;
+            padding: 5px;
+            border-radius: 9px;
+            margin-bottom: 24px;
+        }
+
+        .tab-button {
+            flex: 1;
+            border: none;
+            padding: 11px;
+            border-radius: 7px;
+            background: transparent;
+            color: #6b7280;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .tab-button.active {
+            background: white;
+            color: #4f46e5;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #dfe2e9;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+            background: #fff;
+            transition: border 0.2s;
+        }
+
+        .form-group input:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .forgot-row {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: -5px;
+            margin-bottom: 20px;
+        }
+
+        .text-link {
+            border: none;
+            background: none;
+            color: #4f46e5;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .primary-button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #4f46e5;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .primary-button:hover {
+            background: #4338ca;
+        }
+
+        .primary-button:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 22px 0;
+            color: #9ca3af;
+            font-size: 12px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: #e5e7eb;
+        }
+
+        .google-button {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px;
+            border: 1px solid #dfe2e9;
+            border-radius: 8px;
+            background: white;
+            color: #374151;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .google-button:hover {
+            background: #f9fafb;
+        }
+
+        .google-icon {
+            font-weight: bold;
+            font-size: 18px;
+            color: #4285f4;
+        }
+
+        .auth-message {
+            display: none;
+            margin-bottom: 17px;
+            padding: 11px;
+            border-radius: 7px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .auth-message.error {
+            display: block;
+            background: #fef2f2;
+            color: #b91c1c;
+        }
+
+        .auth-message.success {
+            display: block;
+            background: #ecfdf5;
+            color: #047857;
+        }
+
+        .auth-footer {
+            margin-top: 23px;
+            text-align: center;
+            font-size: 12px;
+            color: #9ca3af;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 16px;
+            }
+
+            .auth-card {
+                padding: 24px 20px;
+            }
+
+            .brand h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="auth-wrapper">
+
+        <header class="brand">
+            <div class="brand-icon">P</div>
+            <h1>PlaceReady</h1>
+            <p>Your journey towards placement success starts here.</p>
+        </header>
+
+        <section class="auth-card">
+
+            <div class="auth-heading">
+                <h2 id="form-title">Welcome Back!</h2>
+                <p id="form-subtitle">Sign in to continue your preparation.</p>
+            </div>
+
+            <div class="auth-tabs">
+                <button type="button"
+                        class="tab-button active"
+                        id="login-tab">
+                    Login
+                </button>
+
+                <button type="button"
+                        class="tab-button"
+                        id="register-tab">
+                    Register
+                </button>
+            </div>
+
+            <div id="auth-message" class="auth-message"
+                 role="alert" aria-live="polite"></div>
+
+            <!-- Login Form -->
+            <form id="login-form">
+
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email"
+                           id="login-email"
+                           placeholder="Enter your email"
+                           autocomplete="email"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password"
+                           id="login-password"
+                           placeholder="Enter your password"
+                           autocomplete="current-password"
+                           required>
+                </div>
+
+                <div class="forgot-row">
+                    <button type="button"
+                            class="text-link"
+                            id="forgot-password">
+                        Forgot Password?
+                    </button>
+                </div>
+
+                <button type="submit"
+                        class="primary-button"
+                        id="login-submit">
+                    Login to PlaceReady
+                </button>
+
+            </form>
+
+            <!-- Registration Form -->
+            <form id="register-form" class="hidden">
+
+                <div class="form-group">
+                    <label for="register-name">Full Name</label>
+                    <input type="text"
+                           id="register-name"
+                           placeholder="Enter your full name"
+                           autocomplete="name"
+                           minlength="2"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="register-email">Email Address</label>
+                    <input type="email"
+                           id="register-email"
+                           placeholder="Enter your email"
+                           autocomplete="email"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input type="password"
+                           id="register-password"
+                           placeholder="Create a password"
+                           autocomplete="new-password"
+                           minlength="6"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input type="password"
+                           id="confirm-password"
+                           placeholder="Re-enter your password"
+                           autocomplete="new-password"
+                           minlength="6"
+                           required>
+                </div>
+
+                <button type="submit"
+                        class="primary-button"
+                        id="register-submit">
+                    Create Account
+                </button>
+
+            </form>
+
+            <div class="divider">OR CONTINUE WITH</div>
+
+            <button type="button"
+                    class="google-button"
+                    id="google-login">
+                <span class="google-icon">G</span>
+                Continue with Google
+            </button>
+
+        </section>
+
+        <footer class="auth-footer">
+            © 2026 PlaceReady. All rights reserved.
+        </footer>
+
+    </main>
+
+    <script type="module" src="js/auth.js"></script>
+
+</body>
+</html>
